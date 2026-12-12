@@ -1085,7 +1085,7 @@ def build_kids_page(site: Site, tabs: list):
 def build_trip_page(site: Site, tabs: list):
     path = "guide/trip/"
     items = site.kids
-    title = f"{site.label} 아이랑 갈만한곳 — 무료 나들이·실내 체험 {fmt(len(items))}곳 (차로 3시간 안) | {site.label} 생활정보"
+    title = f"{site.label} 아이랑 갈만한곳 — 나들이·실내 체험 {fmt(len(items))}곳 (차로 3시간 안) | {site.label} 생활정보"
     desc = (f"{site.label} 아이랑 갈 만한 곳 {fmt(len(items))}곳 — 기준점에서 차로 3시간 안. "
             f"1시간 이내 {fmt(len([k for k in items if k.get('band')=='1h']))}곳, 1~2시간 {fmt(len([k for k in items if k.get('band')=='2h']))}곳, 2~3시간 {fmt(len([k for k in items if k.get('band')=='3h']))}곳을 권역별로 정리했습니다.")
     h1 = f"{site.label}에서 차로 3시간 안 아이 나들이 {fmt(len(items))}곳"
