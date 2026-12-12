@@ -1804,7 +1804,7 @@ def build_bus_page(site: Site, tabs: list):
     bus = site.bus if isinstance(site.bus, dict) else {}
     term = [r for r in (bus.get("TERM_ROUTES") or []) if isinstance(r, dict)]
     heads = " ".join(t for t, _n, _h in secs)
-    has_inter = any(w in heads for w in ("시외", "고속", "터미널", "공항", "여객선"))
+    has_inter = bool(term) or any(w in heads for w in ("시외", "고속", "공항", "여객선"))
     has_train = any(w in heads for w in ("기차", "열차", "KTX")) or any("기차" in str(r.get("kind") or "") for r in term)
 
     what = []
